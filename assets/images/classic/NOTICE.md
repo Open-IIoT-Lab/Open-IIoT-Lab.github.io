@@ -3,10 +3,11 @@
 User-selected collection: Windows 98 Icon Viewer, hosted by Alex Meub.
 https://win98icons.alexmeub.com/
 
-Twelve unmodified PNG files are bundled:
+Fourteen unmodified PNG files are bundled:
 
-- `icons/32/` — five native 32x32 files provide the section-heading icons, displayed at
-  their original size.
+- `icons/32/` — seven native 32x32 files provide the section-heading icons, displayed at
+  their original size. The computer and search icons replaced the tree in the About and
+  Research headings; the unused tree file is retained with its provenance.
 - `icons/16/` — seven native 16x16 files provide the contact and profile icons, displayed
   at their original size (the People and Contact headings show theirs at 2x, which the
   theme renders with `image-rendering: pixelated`).

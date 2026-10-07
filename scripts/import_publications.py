@@ -92,7 +92,7 @@ def main():
                 links[label] = url
         record = {
             "bib_key": key, "paper_id": paper_id, "title": title,
-            "date": f"{year}-{month:02d}-01", "year": year,
+            "date": extra.get("date", f"{year}-{month:02d}-01"), "year": year,
             "kind": kind, "topics": topics[key],
             "selected": bool(extra.get("selected", False)),
             "pub": venue, "pub_date": str(year), "venue_abbr": clean(entry.get("abbr", "")),

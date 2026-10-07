@@ -188,12 +188,46 @@
       "category": "user-selected-windows-98-native-heading-icon",
       "expected_type": "png",
       "proposed_mapping": "About me heading",
-      "use_status": "in-use-in-classic-section-heading",
+      "use_status": "retained-unused",
       "provenance": "Byte-for-byte native 32x32 PNG extracted from the collection's official Download All Icons archive. No conversion or resizing. User explicitly nominated this source. No explicit icon reuse license found on viewer page; do not infer an open-source artwork license.",
       "bytes": 515,
       "sha256": "d129d0b60709e00388ed2e371aef10c5f88ca2cd2cba6841b28c145394b7fb67",
       "width": 32,
       "height": 32
+    },
+    {
+      "path": "icons/32/computer-3.png",
+      "url": "https://drive.google.com/file/d/1uv7YxbSqGbe5fNlEK9GqDiX0c_blAYmn/view",
+      "source_page": "https://win98icons.alexmeub.com/",
+      "archive_entry": "windows98-icons/png/computer-3.png",
+      "archive_sha256": "be1e6bb2d904d8536f206994a874f35554a8baa1a539eb0ec2cf95a75057b16d",
+      "category": "user-selected-windows-98-native-heading-icon",
+      "expected_type": "png",
+      "proposed_mapping": "About the lab heading",
+      "use_status": "in-use-in-classic-section-heading",
+      "provenance": "Byte-for-byte native 32x32 PNG extracted from the collection's official Download All Icons archive. No conversion or resizing. User explicitly nominated this source. No explicit icon reuse license found on viewer page; do not infer an open-source artwork license.",
+      "bytes": 558,
+      "sha256": "e7f428cf73897bec244ff38ffcb43d2de14f80133a5dc67a369896376e79a987",
+      "width": 32,
+      "height": 32,
+      "collected_on": "2026-10-07"
+    },
+    {
+      "path": "icons/32/search_file-0.png",
+      "url": "https://drive.google.com/file/d/1uv7YxbSqGbe5fNlEK9GqDiX0c_blAYmn/view",
+      "source_page": "https://win98icons.alexmeub.com/",
+      "archive_entry": "windows98-icons/png/search_file-0.png",
+      "archive_sha256": "be1e6bb2d904d8536f206994a874f35554a8baa1a539eb0ec2cf95a75057b16d",
+      "category": "user-selected-windows-98-native-heading-icon",
+      "expected_type": "png",
+      "proposed_mapping": "Research heading",
+      "use_status": "in-use-in-classic-section-heading",
+      "provenance": "Byte-for-byte native 32x32 PNG extracted from the collection's official Download All Icons archive. No conversion or resizing. User explicitly nominated this source. No explicit icon reuse license found on viewer page; do not infer an open-source artwork license.",
+      "bytes": 466,
+      "sha256": "4d261ee8f5172df2bff5f6b0c69b8e138aa490ea9215252dd440638b89524bb5",
+      "width": 32,
+      "height": 32,
+      "collected_on": "2026-10-07"
     }
   ]
 }

@@ -1,3 +1,16 @@
+- id: loran
+  name: Lo-Ran
+  group: Industrial Networks
+  type: Open LoRa ranging
+  description: Reveals how the proprietary LoRa 2.4 GHz ranging engine works and reconstructs it on software-defined radios,
+    making commercial ranging behavior accessible for research and extension. The MATLAB implementation supports distance
+    estimation and localization research, and explores cross-technology communication by reconstructing LoRa ranging
+    requests with WiFi/OFDM waveforms.
+  url: https://github.com/NBlyk/Lo-Ran
+  button: Repository
+  papers:
+  - 10.1109/tmc.2026.3740576
+  source: https://github.com/NBlyk/Lo-Ran
 - id: softnb
   name: SoftNB
   group: Industrial Networks

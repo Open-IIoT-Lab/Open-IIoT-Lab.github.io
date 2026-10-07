@@ -8,10 +8,12 @@
     from the radio waveform to the network schedule.
   threads:
   - title: Open the radio, expand what it can carry
-    description: SoftNB makes NB-IoT physical-layer processing available for experimentation. LoPhy embeds an additional
-      information channel within LoRa waveforms; LoRaCP and LMAC explore how control and channel access can make
-      low-power networks more manageable.
+    description: SoftNB makes NB-IoT physical-layer processing available for experimentation. Lo-Ran reveals and reconstructs
+      the LoRa 2.4 GHz ranging engine on SDRs. LoPhy embeds an additional information channel within LoRa waveforms;
+      LoRaCP and LMAC explore how control and channel access can make low-power networks more manageable.
     papers:
+    - key: 10.1109/tmc.2026.3740576
+      label: Lo-Ran
     - key: 10.1109/ton.2026.3665549
       label: SoftNB
     - key: lophy_journal
@@ -56,12 +58,14 @@
     - key: HiMon_2026
       label: HiMon
   resources:
+  - loran
   - softnb
   - lmac
   - mss
   - tsn-datasets
   - himon
   paper_keys:
+  - 10.1109/tmc.2026.3740576
   - gu2017one
   - gu2019one
   - gamage2020lmac
