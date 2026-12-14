@@ -19,6 +19,5 @@ authors:
 - Bin Xiao
 links:
   DOI: https://doi.org/10.1016/j.fmre.2023.11.004
-  Publisher: https://www.sciencedirect.com/science/article/pii/S2667325823003035
 legacy_anchor: navigating-the-future-embracing-resilience-and-interoperability-in-the-industrial-internet
 ---

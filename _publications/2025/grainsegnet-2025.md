@@ -19,5 +19,7 @@ authors:
 - Chaojie Gu
 - Yuefei Zhang
 - Linshan Jiang
-links: {}
+links:
+  DOI: https://doi.org/10.1109/INDIN64977.2025.11421895
+  PDF: https://chaojiegu.github.io/assets/pdf/GrainSegNet-INDIN25-Author-Manuscript.pdf
 ---

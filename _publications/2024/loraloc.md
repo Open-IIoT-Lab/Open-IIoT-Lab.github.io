@@ -16,6 +16,5 @@ authors:
 - Chaojie Gu
 - Shibo He
 - Kang Hu
-links:
-  Publisher: https://link.springer.com/book/9783031480089
+links: {}
 ---

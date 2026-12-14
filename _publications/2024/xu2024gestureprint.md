@@ -20,5 +20,5 @@ authors:
 - Jiming Chen
 links:
   PDF: https://chaojiegu.github.io/assets/pdf/GesturePrint_ICDCS24.pdf
-  arXiv: https://arxiv.org/abs/2408.05358
+  ArXiV: https://arxiv.org/abs/2408.05358
 ---

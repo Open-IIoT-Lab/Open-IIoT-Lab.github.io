@@ -23,7 +23,7 @@ links:
   Code: https://github.com/Zipperhya/robosign
 abstract: A video-to-robot-to-radar pipeline generates training data and transfers recognition models from robotic
   to human motion.
-selected_order: 7
+selected_order: 8
 selected_topic: intelligence
 selection_basis: CCF-A
 cover: /assets/images/publications/robosign.png

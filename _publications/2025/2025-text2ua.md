@@ -21,7 +21,7 @@ links:
   Code: https://github.com/RKWin93/Text2UA
 abstract: Specialized language-model agents extract information, generate syntax and validate OPC UA models from
   industrial text.
-selected_order: 5
+selected_order: 6
 selected_topic: intelligence
 selection_basis: CAA-A+
 cover: /assets/images/publications/text2ua.png

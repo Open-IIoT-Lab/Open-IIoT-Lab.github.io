@@ -1,11 +1,8 @@
 - id: loran
   name: Lo-Ran
   group: Industrial Networks
-  type: Open LoRa ranging
-  description: Reveals how the proprietary LoRa 2.4 GHz ranging engine works and reconstructs it on software-defined radios,
-    making commercial ranging behavior accessible for research and extension. The MATLAB implementation supports distance
-    estimation and localization research, and explores cross-technology communication by reconstructing LoRa ranging
-    requests with WiFi/OFDM waveforms.
+  figure: loran
+  description: Measure distance with 2.4 GHz LoRa signals on a software-defined radio.
   url: https://github.com/NBlyk/Lo-Ran
   button: Repository
   papers:
@@ -14,9 +11,8 @@
 - id: softnb
   name: SoftNB
   group: Industrial Networks
-  type: SDR platform
-  description: An NB-IoT physical layer for software-defined radios, with synchronization, channel estimation and
-    decoding modules for radio experiments.
+  figure: softnb-uplink
+  description: Transmit and decode NB-IoT signals on software-defined radios.
   url: https://github.com/beginnerzjz/SoftNB
   button: Repository
   papers:
@@ -26,11 +22,10 @@
 - id: lmac
   name: LMAC
   group: Industrial Networks
-  type: Implementation guide
-  description: Author-maintained examples and deployment instructions for carrier-sense access in LoRa and LoRaWAN,
-    including RadioLib and LoRa Basics Modem implementations.
-  url: https://nws.sg/amalinda/lmac/
-  button: Code & guide
+  figure: lmac
+  description: Reduce LoRaWAN collisions by listening before transmitting.
+  url: https://github.com/Lora-net/SWL2001
+  button: Repository
   papers:
   - gamage2020lmac
   - 10.1145/3564530
@@ -38,9 +33,8 @@
 - id: mss
   name: MSS-CQF
   group: Industrial Networks
-  type: Algorithms & baselines
-  description: The MSS scheduling algorithm and comparison methods for planning flow start times in cyclic queuing
-    and forwarding networks.
+  figure: mss
+  description: Schedule traffic flows based on deadlines and available bandwidth.
   url: https://github.com/gimmyy/MSS-CQF
   button: Repository
   papers:
@@ -49,9 +43,8 @@
 - id: tsn-datasets
   name: TSN dataset generator
   group: Industrial Networks
-  type: Dataset generator
-  description: Generate network topologies and traffic flows with custom requirements for evaluating TSN scheduling
-    algorithms. Released with the DiRTS work on distributed IEEE 802.1Qbv scheduling.
+  figure: tsn-datasets
+  description: Generate network topologies and traffic flows to test TSN schedulers.
   url: https://github.com/gimmyy/TSN-data-set-generation
   button: Repository
   papers:
@@ -60,20 +53,42 @@
 - id: himon
   name: HiMon
   group: Industrial Networks
-  type: Network measurement
-  description: A hierarchical sketching implementation for studying the tradeoff between network-monitoring accuracy
-    and resource cost.
+  figure: himon
+  description: Monitor network traffic with hierarchical sketches that reduce memory use.
   url: https://github.com/YAUAYzyc/HiMon-code
   button: Repository
   papers:
   - HiMon_2026
   source: https://chaojiegu.github.io/publications/
+- id: mechsurface
+  name: MechSurface
+  group: Industrial Networks
+  figure: mechsurface
+  description: Steer a subterahertz beam by adjusting a motorized metasurface.
+  url: https://github.com/tanwork/MechSurface
+  button: Repository
+  additional_url: https://doi.org/10.5281/zenodo.20094145
+  additional_label: Archived code
+  papers:
+  - Tan_2026_Metasurface
+  source: https://doi.org/10.5281/zenodo.20094145
+- id: magphysicalcomputing
+  name: MagPhysicalComputing
+  group: Industrial Networks
+  figure: magphysicalcomputing
+  description: Recover speech from magnetic signals relayed over a passive wireless link.
+  url: https://github.com/tanwork/MagPhysicalComputing
+  button: Repository
+  additional_url: https://doi.org/10.5281/zenodo.20002486
+  additional_label: Archived code
+  papers:
+  - Tan_2026_Device
+  source: https://doi.org/10.5281/zenodo.20002486
 - id: text2ua
   name: Text2UA
   group: Industrial Intelligence
-  type: Information modeling
-  description: Generate OPC UA information models from industrial text using large language models. Includes the
-    implementation and examples for the published workflow.
+  figure: text2ua
+  description: Turn equipment descriptions into OPC UA information models with a language model.
   url: https://github.com/RKWin93/Text2UA
   button: Repository
   papers:
@@ -82,9 +97,8 @@
 - id: decoupledhar
   name: DecoupledHAR
   group: Industrial Intelligence
-  type: Sensing & transfer learning
-  description: Model and align individual sensor axes for human activity recognition across datasets. Includes preprocessing,
-    adaptation, ensemble prediction and comparison methods.
+  figure: decoupledhar
+  description: Align sensor axes across datasets to recognize human activities.
   url: https://github.com/Empty-Thought/DecoupledHAR
   button: Repository
   papers:
@@ -93,36 +107,50 @@
 - id: robosign
   name: RoboSign
   group: Industrial Intelligence
-  type: Robot-assisted sensing
-  description: Code for generating radar training data from robotic motion and adapting sign-language recognition
-    models to human motion. Includes pose estimation, data loaders and training routines.
+  figure: robosign
+  description: Train radar models to recognize sign language using robotic gestures.
   url: https://github.com/Zipperhya/robosign
   button: Repository
-  status_note: Code is available; the repository lists the dataset as forthcoming.
   papers:
   - Tang_2026_RobotSLR
   source: https://github.com/Zipperhya/robosign
+- id: e2e-mappo
+  name: E2E-MAPPO
+  group: Industrial Intelligence
+  figure: e2e-mappo
+  description: Schedule jobs across machines to balance production time and energy use.
+  url: https://github.com/RKWin93/E2E-MAPPO-for-MT-FJSP
+  button: Repository
+  papers:
+  - '10734312'
+  source: https://doi.org/10.1109/JIOT.2024.3485748
+- id: etdms
+  name: ETDMS
+  group: Industrial Intelligence
+  figure: etdms
+  description: Denoise and upscale electron micrographs with a two-stage diffusion model.
+  url: https://github.com/Elton0427/ETDMS
+  button: Repository
+  papers:
+  - 10.1016/j.ultramic.2025.114226
+  source: https://doi.org/10.1016/j.ultramic.2025.114226
+- id: magwear
+  name: MagWear
+  group: Industrial Intelligence
+  figure: magwear
+  description: Measure heart rate, breathing rate and blood pressure with a magnetic wrist sensor.
+  url: https://github.com/tanwork/MagWear
+  button: Repository
+  papers:
+  - '10660525'
+  source: https://doi.org/10.1109/TMC.2024.3452499
 - id: obfnet
   name: ObfNet
   group: Industrial Intelligence
-  type: Privacy & edge inference
-  description: Lightweight data obfuscation for remote inference at the IoT edge, with an implementation and a companion
-    demonstration.
+  figure: obfnet
+  description: Mask sensor data on IoT devices before sending it for remote inference.
   url: https://github.com/ntu-aiot/ObfNet
   button: Repository
-  additional_url: https://github.com/ntu-aiot/ObfNet-showcase
-  additional_label: Demonstration
   papers:
   - xu2020lightweight
   source: https://chaojiegu.github.io/publications/
-- id: mesen
-  name: MESEN
-  group: Industrial Intelligence
-  type: Multimodal learning
-  description: Use unlabeled multimodal data during training to improve activity recognition with one sensing modality
-    and few labels at deployment.
-  status_note: The code URL cited in the paper is currently unavailable. The paper and slides remain linked below.
-  papers:
-  - MSESN
-  unavailable_url: https://github.com/initxu/MESEN
-  source: https://chaojiegu.github.io/assets/pdf/MESEN-SenSys23.pdf

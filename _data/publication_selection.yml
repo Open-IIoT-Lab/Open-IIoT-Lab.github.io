@@ -1,7 +1,9 @@
-# Venue classifications checked on 2026-09-28.
+# Networking and automation venues checked on 2026-09-28, AAAI on 2026-12-14.
 CCF-A:
   source: https://www.ccf.org.cn/Academic_Evaluation/CN/
+  ai_source: https://www.ccf.org.cn/Academic_Evaluation/AI/
   venues:
+  - 41st AAAI Conference on Artificial Intelligence
   - IEEE Transactions on Mobile Computing
   - IEEE Transactions on Networking
   - IEEE/ACM Transactions on Networking

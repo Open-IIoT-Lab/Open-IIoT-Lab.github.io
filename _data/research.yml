@@ -11,6 +11,7 @@
     description: SoftNB makes NB-IoT physical-layer processing available for experimentation. Lo-Ran reveals and reconstructs
       the LoRa 2.4 GHz ranging engine on SDRs. LoPhy embeds an additional information channel within LoRa waveforms;
       LoRaCP and LMAC explore how control and channel access can make low-power networks more manageable.
+      AutoLoRa simulates signal propagation to guide gateway placement and radio configuration.
     papers:
     - key: 10.1109/tmc.2026.3740576
       label: Lo-Ran
@@ -22,10 +23,12 @@
       label: LoRaCP
     - key: gamage2020lmac
       label: LMAC
+    - key: Yang_2026_AutoLoRa
+      label: AutoLoRa
   - title: Make timely delivery a system property
     description: MSS turns flow features and resource availability into a scheduling score. DiRTS distributes scheduling
-      decisions, while TSN-Wi-Fi and DARS address wireless uncertainty and failures. Together these studies connect
-      efficient planning with reliable service.
+      decisions, while TSN-Wi-Fi and DARS address wireless uncertainty and failures. CLEAR-TSN checks whether
+      traffic assignments proposed by a language model meet the timing requirements of each flow.
     papers:
     - key: '9893358'
       label: MSS
@@ -35,6 +38,8 @@
       label: TSN-Wi-Fi
     - key: Tian_2026_DARS
       label: DARS
+    - key: Sun_2026_CLEAR_TSN
+      label: CLEAR-TSN
   - title: Extract more from physical signals
     description: Backscatter and passive wireless systems use interactions with the environment to communicate and
       sense at low energy cost. Twaltz studies communication across frequency bands, while collaborative work on
@@ -64,7 +69,11 @@
   - mss
   - tsn-datasets
   - himon
+  - mechsurface
+  - magphysicalcomputing
   paper_keys:
+  - Yang_2026_AutoLoRa
+  - Sun_2026_CLEAR_TSN
   - 10.1109/tmc.2026.3740576
   - gu2017one
   - gu2019one
@@ -130,7 +139,8 @@
   - title: Learn perception that transfers
     description: Useful sensing models should cope with scarce labels and changing devices or environments. MESEN
       learns across sensing modalities, DecoupledHAR transfers across sensor datasets, and RoboSign uses a robotic
-      arm-hand system to generate radar training data from video.
+      arm-hand system to generate radar training data from video. UniIMU reconstructs missing motion signals
+      using measurements from other sensors or body positions.
     papers:
     - key: MSESN
       label: MESEN
@@ -138,10 +148,13 @@
       label: DecoupledHAR
     - key: Tang_2026_RobotSLR
       label: RoboSign
+    - key: Duan_2027_UniIMU
+      label: UniIMU
   - title: Turn models into executable decisions
     description: Learning and optimization must respect latency, energy and hardware limits. We study production
       scheduling, multi-model inference on heterogeneous processors and coordinated computation across the device-edge-cloud
-      continuum. Privacy-aware inference adds a further constraint on what devices should reveal.
+      continuum. Privacy-aware inference limits what devices reveal. RAOHD helps a language model design
+      heuristics by selecting which past results to reuse within a fixed token budget.
     papers:
     - key: '10734312'
       label: Job shop scheduling
@@ -151,13 +164,19 @@
       label: End-edge-cloud coordination
     - key: xu2020lightweight
       label: ObfNet
+    - key: Sun_2027_RAOHD
+      label: RAOHD
   resources:
   - text2ua
   - decoupledhar
   - robosign
-  - mesen
+  - e2e-mappo
+  - etdms
+  - magwear
   - obfnet
   paper_keys:
+  - Duan_2027_UniIMU
+  - Sun_2027_RAOHD
   - xu2020lightweight
   - 10.1145/3363347.3363357
   - '9976146'

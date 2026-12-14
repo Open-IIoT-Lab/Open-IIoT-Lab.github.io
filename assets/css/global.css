@@ -227,9 +227,11 @@
 .classic-resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .classic-resource-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid #808080; background: #fafafa; scroll-margin-top: 20px; }
 .classic-resource-card h3 { margin: 0 0 12px; color: #000080; }
-.classic-site .classic-resource-type { margin: 0 0 8px; color: #535353; }
-.classic-resource-status { border-left: 3px solid #808080; padding-left: 12px; color: #535353; }
-.classic-resource-papers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: auto 0 0; padding-top: 8px; }
+.classic-resource-card .classic-resource-figure { height: clamp(168px, 18vw, 240px); margin-bottom: 14px; padding: 8px; border: 1px solid #dfdfdf; }
+.classic-resource-figure img { width: 100%; height: 100%; object-fit: contain; }
+.classic-resource-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: auto; }
+.classic-resource-links .classic-action-row { margin: 0; }
+.classic-resource-papers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
 .classic-publication-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .classic-publication-intro p { margin: 0; }
 .classic-publication-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 18px; border: 2px solid; border-color: #fff #808080 #808080 #fff; background: #efefef; }
@@ -277,7 +279,6 @@
 .classic-member-dates { color: #535353; }
 .classic-site .classic-member-next { border-top: 1px solid #dfdfdf; padding-top: 8px; margin-top: 8px; }
 .classic-people-alumni .classic-member-card { display: block; }
-.classic-people-source { color: #535353; }
 @media (max-width: 1100px) {
     .classic-featured-grid { grid-template-columns: 1fr; }
     .classic-people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -290,6 +291,7 @@
     .classic-resource-grid, .classic-publication-filters { grid-template-columns: 1fr; }
     .classic-people-grid { grid-template-columns: 1fr; }
     .classic-resource-card { padding: 16px; }
+    .classic-resource-card .classic-resource-figure { height: clamp(145px, 46vw, 240px); }
     .classic-year-navigation { position: static; }
 }
 @media (max-width: 420px) {

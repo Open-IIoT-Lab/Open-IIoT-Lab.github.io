@@ -16,5 +16,4 @@ authors:
 - Rui Tan
 links:
   DOI: https://doi.org/10.11959/j.issn.2096-3750.2021.00231
-  Publisher: https://www.infocomm-journal.com/wlw/EN/10.11959/j.issn.2096-3750.2021.00231
 ---

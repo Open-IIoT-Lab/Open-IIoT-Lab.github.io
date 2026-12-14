@@ -8,7 +8,7 @@ kind: Conference paper
 topics:
 - intelligence
 selected: false
-pub: European Conference on Computer Vision (ECCV)
+pub: Computer Vision – ECCV 2026, Proceedings, Part XXIII
 pub_date: '2026'
 venue_abbr: ECCV'26
 authors:
@@ -17,5 +17,7 @@ authors:
 - Chaojie Gu
 - Yuanchao Shu
 - Cong Wang
-links: {}
+links:
+  DOI: https://doi.org/10.1007/978-3-032-37592-6_11
+  PDF: https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/493.pdf
 ---

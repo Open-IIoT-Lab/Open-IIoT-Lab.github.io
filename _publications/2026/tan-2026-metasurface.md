@@ -22,4 +22,6 @@ authors:
 - Jiming Chen
 links:
   DOI: https://doi.org/10.1016/j.xcrp.2026.103402
+  PDF: https://chaojiegu.github.io/assets/pdf/Mechanical-Metasurface-CRPS.pdf
+  Code: https://doi.org/10.5281/zenodo.20094145
 ---

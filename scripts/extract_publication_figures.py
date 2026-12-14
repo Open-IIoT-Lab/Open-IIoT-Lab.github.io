@@ -1,4 +1,4 @@
-"""Extract selected figures without redrawing or changing the paper artwork.
+"""Extract figures for the homepage, publications and resource cards from the paper artwork.
 
 Usage: python scripts/extract_publication_figures.py --papers-dir PATH
 Requires PyMuPDF and PyYAML. Original PDFs are not copied into the website.

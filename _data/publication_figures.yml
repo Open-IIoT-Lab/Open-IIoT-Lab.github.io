@@ -1,5 +1,5 @@
 softnb:
-  file: TON'26-SoftNB.pdf
+  file: 2026-TON-SoftNB.pdf
   page: 3
   figure: 3
   crop:
@@ -11,7 +11,7 @@ softnb:
   caption: SoftNB transmission chain
   source: https://doi.org/10.1109/TON.2026.3665549
 himon:
-  file: TON'26-HiMON.pdf
+  file: 2026-TON-HiMon.pdf
   page: 4
   figure: 4
   crop:
@@ -24,7 +24,7 @@ himon:
   caption: HiMon design overview
   source: https://doi.org/10.1109/TON.2026.3672801
 lophy:
-  file: TON'24.pdf
+  file: 2024-TON-LoPhy.pdf
   page: 3
   figure: 2
   crop:
@@ -36,7 +36,7 @@ lophy:
   caption: LoPhy system architecture
   source: https://doi.org/10.1109/TNET.2024.3398814
 mss:
-  file: TII'22.pdf
+  file: 2023-TII-MSS.pdf
   page: 2
   figure: 1
   crop:
@@ -47,8 +47,17 @@ mss:
   alt: MSS jointly evaluates flow features and resource availability to choose flow and start-time pairs.
   caption: Mapping-score scheduling
   source: https://doi.org/10.1109/TII.2022.3206815
+raohd:
+  file: 2027-AAAI-RAOHD.pdf
+  page: 3
+  figure: 2
+  crop: [75, 50, 537, 258]
+  alt: A controller chooses a search action. A retriever selects evidence for the prompt, and the evaluator
+    updates the search state, memory and remaining budget.
+  caption: RAOHD heuristic search loop
+  source: https://chaojiegu.github.io/publications/#Sun_2027_RAOHD
 text2ua:
-  file: JAS'25-Text2UA.pdf
+  file: 2025-JAS-Text2UA.pdf
   page: 2
   figure: 2
   crop:
@@ -61,7 +70,7 @@ text2ua:
   caption: Text2UA modeling framework
   source: https://doi.org/10.1109/JAS.2025.125114
 edge:
-  file: TMC'25-Edge.pdf
+  file: 2026-TMC-End-Edge-Cloud-Resource-Allocation.pdf
   page: 3
   figure: 1
   crop:
@@ -73,7 +82,7 @@ edge:
   caption: End-edge-cloud task allocation
   source: https://doi.org/10.1109/TMC.2025.3599885
 robosign:
-  file: TMC'26-RoboSign.pdf
+  file: 2026-TMC-Robot-Assisted-mmWave-Sign-Language.pdf
   page: 3
   figure: 1
   crop:
@@ -85,3 +94,91 @@ robosign:
     models to human gestures.
   caption: Robot-assisted radar data generation
   source: https://doi.org/10.1109/TMC.2026.3689215
+loran:
+  file: 2026-TMC-Lo-Ran.pdf
+  page: 6
+  figure: 7
+  crop: [44, 48, 305, 184]
+  alt: Lo-Ran sends a ranging request from a software-defined radio and measures the return time of the LoRa response.
+  caption: Lo-Ran ranging framework
+  source: https://doi.org/10.1109/TMC.2026.3740576
+softnb-uplink:
+  file: 2026-TON-SoftNB.pdf
+  page: 8
+  figure: 13
+  crop: [82, 53, 531, 267]
+  alt: SoftNB maps symbols onto the NB-IoT uplink and recovers them at the receiver after synchronization and frequency correction.
+  caption: SoftNB uplink signal processing
+  source: https://doi.org/10.1109/TON.2026.3665549
+lmac:
+  file: 2023-TOSN-LMAC.pdf
+  page: 12
+  figure: 11
+  crop: [100, 78, 382, 206]
+  alt: Node B detects that node A is transmitting on channel 1, switches to channel 2 and listens again before sending.
+  caption: LMAC-2 channel selection
+  source: https://doi.org/10.1145/3564530
+tsn-datasets:
+  file: 2024-TOSN-Distributed-TSN-Flow-Scheduling.pdf
+  page: 7
+  figure: 3(a)
+  crop: [108, 78, 374, 149]
+  alt: Two hosts send traffic through a switch to a third host. A table lists each flow’s period, deadline and route.
+  caption: Example TSN topology and flow parameters
+  source: https://doi.org/10.1145/3676848
+mechsurface:
+  file: 2026-CRPS-Metasurface-Subterahertz-Beam-Steering.pdf
+  page: 3
+  figure: 1A
+  crop: [96, 102, 514, 346]
+  alt: A programmable metasurface redirects a wireless beam from an access point to several receivers.
+  caption: Beam steering with a mechanical metasurface
+  source: https://doi.org/10.1016/j.xcrp.2026.103402
+magphysicalcomputing:
+  file: 2026-Device-Passive-Wireless-Information-Retrieval.pdf
+  page: 3
+  figure: 1A
+  crop: [96, 102, 514, 265]
+  alt: A passive circuit converts magnetic signals into radio signals that a neural network decodes at the receiver.
+  caption: Magnetic signal recovery over radio
+  source: https://doi.org/10.1016/j.device.2026.101241
+decoupledhar:
+  file: 2026-TMC-Decoupled-Activity-Recognition.pdf
+  page: 5
+  figure: 3
+  crop: [43, 63, 556, 261]
+  alt: DecoupledHAR aligns individual sensor axes across datasets and combines their activity predictions.
+  caption: Sensor axis alignment and prediction
+  source: https://doi.org/10.1109/TMC.2026.3723993
+e2e-mappo:
+  file: 2025-IoTJ-Multitarget-Job-Shop-Scheduling.pdf
+  page: 7
+  figure: 4
+  crop: [60, 48, 551, 313]
+  alt: Graph neural networks encode jobs and machines for agents that choose the next operation and machine.
+  caption: E2E-MAPPO scheduling architecture
+  source: https://doi.org/10.1109/JIOT.2024.3485748
+etdms:
+  file: 2025-Ultramicroscopy-ETDMS.pdf
+  page: 3
+  figure: 2
+  crop: [83, 51, 512, 155]
+  alt: ETDMS first removes noise from an electron micrograph, then reconstructs a higher-resolution image.
+  caption: ETDMS denoising and super-resolution
+  source: https://doi.org/10.1016/j.ultramic.2025.114226
+magwear:
+  file: 2024-TMC-MagWear.pdf
+  page: 2
+  figure: 1
+  crop: [40, 62, 286, 160]
+  alt: A wristband senses magnetic signals from blood flow and sends heart and breathing rates to a display.
+  caption: MagWear wrist sensor
+  source: https://doi.org/10.1109/TMC.2024.3452499
+obfnet:
+  file: 2020-IoTJ-Lightweight-IoT-Data-Obfuscation.pdf
+  page: 5
+  figure: 3
+  crop: [45, 227, 304, 361]
+  alt: ObfNet trains alongside a fixed inference network, then runs on the edge device to mask data before remote inference.
+  caption: ObfNet training and inference
+  source: https://doi.org/10.1109/JIOT.2020.2983278

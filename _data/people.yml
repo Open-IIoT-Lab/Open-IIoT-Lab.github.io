@@ -11,12 +11,6 @@ groups:
     initials: SW
     role: PhD student
     co_supervised: true
-  - name: Yuchen Zhang
-    photo: /assets/images/people/yuchen-zhang.jpg
-    initials: YZ
-    role: PhD student
-    co_supervised: true
-    dates: 2021–present
   - name: Wenbin Tian
     photo: /assets/images/people/wenbin-tian.jpg
     initials: WT
@@ -110,6 +104,38 @@ groups:
     initials: YW
     role: Master's student
     dates: 2026–present
+- id: undergraduate-students
+  name: Undergraduate students
+  members:
+  - name: Jinpeng Fan
+    initials: JF
+    role: Integrated bachelor's–PhD program
+    co_supervised: true
+    dates: 2026–present
+  - name: Zelai Lin
+    initials: ZL
+    role: Chu Kochen Honors College
+    dates: 2025–present
+  - name: Yixi Shen
+    initials: YS
+    role: Chu Kochen Honors College
+    dates: 2026–present
+  - name: Qianhan Chen
+    initials: QC
+    role: Research intern
+    dates: 2025–present
+  - name: Guangfan Mao
+    initials: GM
+    role: Incoming PhD student
+  - name: Chenjing Li
+    initials: CL
+    role: Incoming PhD student
+  - name: Yanda Zhang
+    initials: YZ
+    role: Incoming Master's student
+  - name: Zhen Yu
+    initials: ZY
+    role: Incoming Master's student
 - id: alumni
   name: Alumni
   members:
@@ -140,6 +166,13 @@ groups:
     role: PhD
     co_supervised: true
     next_step: China Mobile, 2025
+  - name: Yuchen Zhang
+    photo: /assets/images/people/yuchen-zhang.jpg
+    initials: YZ
+    role: PhD
+    co_supervised: true
+    dates: 2021–2026
+    next_step: Alibaba Cloud, 2026
   - name: Yang Liu
     initials: YL
     role: Master's

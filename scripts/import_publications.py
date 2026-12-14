@@ -8,7 +8,7 @@ import calendar
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import bibtexparser
 from bibtexparser.customization import convert_to_unicode
@@ -33,17 +33,35 @@ def main():
     database = bibtexparser.loads(BIB.read_text(encoding="utf-8"), parser=parser)
     overrides = yaml.safe_load((ROOT / "_data/publication_overrides.yml").read_text(encoding="utf-8"))
     themes = yaml.safe_load((ROOT / "_data/research.yml").read_text(encoding="utf-8"))
+    resources = yaml.safe_load((ROOT / "_data/resources.yml").read_text(encoding="utf-8"))
     figures = yaml.safe_load((ROOT / "_data/publication_figures.yml").read_text(encoding="utf-8"))
+    link_fields = yaml.safe_load((ROOT / "_data/publication_links.yml").read_text(encoding="utf-8"))
     selection = yaml.safe_load((ROOT / "_data/publication_selection.yml").read_text(encoding="utf-8"))
     keys = {e["ID"] for e in database.entries}
     assert len(keys) == len(database.entries), "Duplicate bibliography keys"
     assert set(overrides) <= keys, "Override refers to an unknown bibliography key"
-    topics = {}
+    topics, paper_resources = {}, {}
+    resource_ids = {r["id"] for r in resources}
+    assert len(resource_ids) == len(resources), "Duplicate resource IDs"
     for theme in themes:
+        cards = [r for r in resources if r["group"] == theme["title"]]
+        assert {r["id"] for r in cards} == set(theme["resources"]), f"Resource list mismatch: {theme['id']}"
+        for card in cards:
+            assert card.get("url") and card.get("papers"), f"Missing code URL or paper: {card['id']}"
+            for url in (card["url"], card.get("additional_url")):
+                if url:
+                    target = urlsplit(url)
+                    assert target.scheme == "https" and target.netloc and not target.path.lower().endswith(
+                        (".pdf", ".png", ".jpg", ".jpeg", ".svg")
+                    ), f"Expected a public code link: {card['id']}"
+            for key in card["papers"]:
+                assert key in theme["paper_keys"], f"Resource theme mismatch: {card['id']} / {key}"
+                paper_resources.setdefault(key, []).append(card)
         for key in theme["paper_keys"]:
             assert key in keys, f"Unknown research paper: {key}"
             topics.setdefault(key, []).append(theme["id"])
     assert keys == set(topics), f"Unclassified papers: {keys - set(topics)}"
+    assert resource_ids == {rid for t in themes for rid in t["resources"]}, "Unclassified resources"
 
     existing = {}
     for path in (ROOT / "_publications").glob("*/*.md"):
@@ -52,6 +70,7 @@ def main():
         existing[key] = (path, data)
     months = {name.lower(): i for i, name in enumerate(calendar.month_abbr) if name}
     seen_ids, seen_dois, generated = set(), set(), []
+    paper_sources = {}
     for entry in database.entries:
         key = entry["ID"]
         extra = overrides.get(key, {})
@@ -74,22 +93,43 @@ def main():
         if "WKP" in entry.get("abbr", "") or any(s in entry.get("abbr", "") for s in ["Poster", "Demo"]):
             kind = "Workshop / demo"
         venue = clean(entry.get("journal") or entry.get("booktitle") or entry.get("school") or entry.get("publisher", ""))
+        # The lab's selections also govern the flags in the downloadable bibliography.
+        if "selected" in entry or extra.get("selected"):
+            entry["selected"] = "true" if extra.get("selected") else "false"
         if extra.get("selected"):
             assert extra.get("selected_topic") in topics[key], f"Selected theme mismatch: {key}"
             assert extra.get("figure") in figures, f"Missing figure provenance: {key}"
             assert venue in selection[extra["selection_basis"]]["venues"], f"Unverified venue classification: {key}"
-            assert figures[extra["figure"]]["source"].lower() == ("https://doi.org/" + doi).lower(), f"Figure source mismatch: {key}"
         links = {}
-        if doi:
-            links["DOI"] = "https://doi.org/" + doi
-        for field, label in [("pdf", "PDF"), ("arxiv", "arXiv"), ("code", "Code"), ("website", "Project"), ("html", "Publisher"), ("slides", "Slides"), ("video", "Video"), ("supp", "Supplement")]:
-            if entry.get(field):
-                url = entry[field]
-                if field == "pdf" and not url.startswith("https://"):
-                    url = PDF_BASE + quote(url, safe="/")
-                elif field == "arxiv" and not url.startswith("https://"):
-                    url = "https://arxiv.org/abs/" + url
-                links[label] = url
+        for label, field in link_fields.items():
+            url = entry.get(field, "").strip()
+            if not url:
+                continue
+            if field == "doi":
+                url = "https://doi.org/" + doi
+            elif field == "pdf" and not url.startswith("https://"):
+                url = PDF_BASE + quote(url, safe="/")
+            elif field == "arxiv" and not url.startswith("https://"):
+                url = "https://arxiv.org/abs/" + url
+            links[label] = url
+        paper_sources[key] = links.get("DOI") or extra.get("source", "")
+        cards = paper_resources.get(key, [])
+        if cards or "Code" in links:
+            assert "Code" in links and cards, f"Paper and Resources disagree on code availability: {key}"
+            for card in cards:
+                assert links["Code"] in (card["url"], card.get("additional_url")), (
+                    f"Code link mismatch: {key} / {card['id']}"
+                )
+        if extra.get("figure"):
+            source = figures[extra["figure"]]["source"]
+            if doi:
+                assert source.lower() == links["DOI"].lower(), f"Figure DOI mismatch: {key}"
+            else:
+                # Accepted manuscripts can precede the proceedings and DOI registration.
+                assert extra.get("publication_status", "").startswith("Accepted"), f"Missing DOI: {key}"
+                assert source == extra.get("source") and source.startswith("https://") and source.endswith("#" + key), (
+                    f"Missing paper-specific author listing: {key}"
+                )
         record = {
             "bib_key": key, "paper_id": paper_id, "title": title,
             "date": extra.get("date", f"{year}-{month:02d}-01"), "year": year,
@@ -126,6 +166,14 @@ def main():
         if not path.exists() or path.read_text(encoding="utf-8") != content:
             path.write_text(content, encoding="utf-8", newline="\n")
         generated.append(path)
+    for card in resources:
+        name = card["figure"]
+        assert name in figures and (ROOT / "assets/images/publications" / f"{name}.png").is_file(), (
+            f"Missing resource figure: {card['id']} / {name}"
+        )
+        assert figures[name]["source"].lower() in {paper_sources[k].lower() for k in card["papers"]}, (
+            f"Resource figure does not match a linked paper: {card['id']} / {name}"
+        )
     assert set((ROOT / "_publications").glob("*/*.md")) == set(generated), "Stale publication files need review"
     BIB.write_text(bibtexparser.dumps(database).rstrip() + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"publications": len(generated), "years": sorted({int(e['year']) for e in database.entries}), "unique_dois": len(seen_dois)}))

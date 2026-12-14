@@ -19,5 +19,6 @@ authors:
 - Jiming Chen
 links:
   DOI: https://doi.org/10.1109/JIOT.2024.3485748
+  Code: https://github.com/RKWin93/E2E-MAPPO-for-MT-FJSP
 legacy_anchor: end-to-end-multitarget-flexible-job-shop-scheduling-with-deep-reinforcement-learning
 ---

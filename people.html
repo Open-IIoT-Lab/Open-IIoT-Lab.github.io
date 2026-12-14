@@ -17,7 +17,6 @@ permalink: /people/
   </section>
   <section class="classic-section" aria-labelledby="members-heading">
     <h2 id="members-heading" class="classic-section-heading">Students and alumni</h2>
-    <p>Meet our students, co-supervised researchers and alumni. Student photos and individual profiles are being added.</p>
     <nav class="classic-people-nav" aria-label="Member groups">
       {% for group in site.data.people.groups %}<a class="classic-button" href="#{{ group.id }}">{{ group.name }} ({{ group.members.size }})</a>{% endfor %}
     </nav>
@@ -45,7 +44,6 @@ permalink: /people/
       </ul>
     </section>
     {% endfor %}
-    <p class="classic-people-source">Roster based on the <a href="{{ site.data.people.source }}" target="_blank" rel="noopener noreferrer">Zhejiang University profile</a>, checked {{ site.data.people.checked }}. Alumni destinations refer to the next step reported there.</p>
     <p>Interested in joining? See <a href="{{ '/contact/' | relative_url }}">open opportunities and contact details</a>.</p>
   </section>
 </div>

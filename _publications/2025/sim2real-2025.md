@@ -17,5 +17,6 @@ authors:
 - Shibo He
 - Chaojie Gu
 links:
-  arXiv: https://arxiv.org/abs/2601.10264
+  DOI: https://doi.org/10.1109/GLOBECOM59602.2025.11432573
+  ArXiV: https://arxiv.org/abs/2601.10264
 ---

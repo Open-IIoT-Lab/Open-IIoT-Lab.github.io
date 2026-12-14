@@ -8,7 +8,7 @@ kind: Conference paper
 topics:
 - networks
 selected: false
-pub: 20th International Conference on Green, Pervasive, and Cloud Computing (GPC 2025)
+pub: Green, Pervasive, and Cloud Computing (GPC 2025)
 pub_date: '2025'
 venue_abbr: GPC'25
 authors:
@@ -17,6 +17,7 @@ authors:
 - Xinghua Guo
 - Chaojie Gu
 links:
-  Publisher: https://link.springer.com/book/9789819221936
-publication_status: Accepted; proceedings forthcoming
+  DOI: https://doi.org/10.1007/978-981-92-2194-3_9
+  PDF: https://chaojiegu.github.io/assets/pdf/LoRaSim-GPC25-Author-Manuscript.pdf
+publication_status: Published online September 2, 2026 in the 2027 proceedings
 ---

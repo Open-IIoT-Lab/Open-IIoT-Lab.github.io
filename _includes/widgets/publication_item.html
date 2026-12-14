@@ -1,5 +1,5 @@
 {% assign item = include.item %}
-<article class="classic-publication {% if include.compact %}classic-publication-compact{% endif %} {% if include.featured %}classic-publication-featured{% endif %} {% unless item.cover %}classic-publication-no-cover{% endunless %} {% if include.hide_bottom_border %}classic-publication-last{% endif %}" id="{{ item.paper_id }}" data-year="{{ item.year }}" data-kind="{{ item.kind | escape }}" data-topics="{{ item.topics | join: ' ' }}" data-code="{% if item.links.Code or item.links.Project %}true{% else %}false{% endif %}">
+<article class="classic-publication {% if include.compact %}classic-publication-compact{% endif %} {% if include.featured %}classic-publication-featured{% endif %} {% unless item.cover %}classic-publication-no-cover{% endunless %} {% if include.hide_bottom_border %}classic-publication-last{% endif %}" id="{{ item.paper_id }}" data-year="{{ item.year }}" data-kind="{{ item.kind | escape }}" data-topics="{{ item.topics | join: ' ' }}" data-code="{% if item.links.Code %}true{% else %}false{% endif %}">
     {% if item.legacy_anchor %}<span class="classic-legacy-anchor" id="{{ item.legacy_anchor }}" aria-hidden="true"></span>{% endif %}
     {% if item.cover and include.compact != true %}
     <figure class="classic-publication-cover">
@@ -16,11 +16,18 @@
         <p class="classic-publication-venue"><i>{{ item.pub | escape }}</i> · {{ item.pub_date }} <span class="classic-publication-kind">{{ item.kind }}{% if item.venue_abbr and item.venue_abbr != item.kind %} · {{ item.venue_abbr }}{% endif %}</span></p>
         {% if item.publication_status %}<p class="classic-publication-status">{{ item.publication_status }}</p>{% endif %}
         {% if item.abstract and include.compact != true %}<p class="classic-publication-abstract">{{ item.abstract }}</p>{% endif %}
-        <div class="classic-publication-links">
-            {% for link in item.links %}
-            {% if link[1].url %}{% assign link_url = link[1].url %}{% assign link_target = link[1].target | default: '_blank' %}{% else %}{% assign link_url = link[1] %}{% assign link_target = '_blank' %}{% endif %}
-            <a class="classic-button" href="{{ link_url }}" target="{{ link_target }}" {% if link_target == '_blank' %}rel="noopener noreferrer"{% endif %}>{{ link[0] }}</a>
-            {% endfor %}
-        </div>
+        {% capture publication_buttons -%}
+            {% for field in site.data.publication_links -%}
+            {% assign label = field[0] -%}
+            {% assign link = item.links[label] -%}
+            {% if link and link != empty -%}
+            {% assign link_target = link.target | default: '_blank' -%}
+            <a class="classic-button" href="{{ link.url | default: link | escape }}" target="{{ link_target }}" {% if link_target == '_blank' %}rel="noopener noreferrer"{% endif %}>{{ label }}</a>
+            {% endif -%}
+            {% endfor -%}
+        {% endcapture %}
+        {% unless publication_buttons == empty %}
+        <div class="classic-publication-links">{{ publication_buttons }}</div>
+        {% endunless %}
     </div>
 </article>

@@ -1,3 +1,28 @@
+Duan_2027_UniIMU:
+  source: https://chaojiegu.github.io/publications/#Duan_2027_UniIMU
+  publication_status: Accepted for February 2027
+  abstract: A single diffusion model restores noisy or missing motion signals across wearable sensors, body positions
+    and measurement axes.
+Sun_2027_RAOHD:
+  source: https://chaojiegu.github.io/publications/#Sun_2027_RAOHD
+  publication_status: Accepted for February 2027
+  selected: true
+  selected_order: 5
+  selected_topic: intelligence
+  selection_basis: CCF-A
+  figure: raohd
+  abstract: RAOHD first decides whether to repair, modify or restart a heuristic. It then retrieves the past results
+    most useful for that step within the language model’s token budget.
+Yang_2026_AutoLoRa:
+  source: https://doi.org/10.1145/3862637
+  date: '2026-11-16'
+  abstract: AutoLoRa combines ray tracing and a learned propagation model to choose gateway locations and radio
+    settings for LoRa networks.
+Sun_2026_CLEAR_TSN:
+  source: https://doi.org/10.1109/MNET.2026.3747754
+  publication_status: Early Access, November 2026
+  abstract: A language model proposes traffic classes for time-sensitive networks. A deterministic scheduler
+    checks whether each proposal meets the timing constraints.
 10.1109/tmc.2026.3740576:
   source: https://ieeexplore.ieee.org/document/11720256/
   date: '2026-10-05'
@@ -33,10 +58,12 @@ LoRaLoc:
 gamage2020lmac:
   source: https://nws.sg/amalinda/lmac/
   bib:
+    code: https://github.com/Lora-net/SWL2001
     website: https://nws.sg/amalinda/lmac/
 10.1145/3564530:
   source: https://nws.sg/amalinda/lmac/
   bib:
+    code: https://github.com/Lora-net/SWL2001
     website: https://nws.sg/amalinda/lmac/
 Tian_2026_DARS:
   abstract: Routing and scheduling that adapt to changing reliability in time-sensitive networks.
@@ -52,7 +79,7 @@ Tian_2026_DARS:
   abstract: Specialized language-model agents extract information, generate syntax and validate OPC UA models from
     industrial text.
   selected: true
-  selected_order: 5
+  selected_order: 6
   selected_topic: intelligence
   figure: text2ua
   selection_basis: CAA-A+
@@ -85,7 +112,7 @@ lophy_journal:
     and forwarding networks.
 Long_2026:
   selected: true
-  selected_order: 6
+  selected_order: 7
   selected_topic: intelligence
   figure: edge
   selection_basis: CCF-A
@@ -96,12 +123,12 @@ Tang_2026_RobotSLR:
   bib:
     code: https://github.com/Zipperhya/robosign
   selected: true
-  selected_order: 7
+  selected_order: 8
   selected_topic: intelligence
   figure: robosign
   selection_basis: CCF-A
   abstract: A video-to-robot-to-radar pipeline generates training data and transfers recognition models from robotic
     to human motion.
 LoRaSim_2025:
-  publication_status: Accepted; proceedings forthcoming
-  source: https://link.springer.com/book/9789819221936
+  publication_status: Published online September 2, 2026 in the 2027 proceedings
+  source: https://doi.org/10.1007/978-981-92-2194-3_9
