@@ -23,7 +23,6 @@ abstract: RAOHD first decides whether to repair, modify or restart a heuristic. 
 selected_order: 5
 selected_topic: intelligence
 selection_basis: CCF-A
-publication_status: Accepted for February 2027
 cover: /assets/images/publications/raohd.png
 cover_alt: A controller chooses a search action. A retriever selects evidence for the prompt, and the evaluator
   updates the search state, memory and remaining budget.

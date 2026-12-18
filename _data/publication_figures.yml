@@ -182,3 +182,11 @@ obfnet:
   alt: ObfNet trains alongside a fixed inference network, then runs on the edge device to mask data before remote inference.
   caption: ObfNet training and inference
   source: https://doi.org/10.1109/JIOT.2020.2983278
+repforcing:
+  file: 2027-ICLR-RepForcing.pdf
+  page: 5
+  figure: 3
+  crop: [112, 89, 506, 219]
+  alt: A frozen video transformer compares features from predicted and reference video frames to train the generator.
+  caption: RepForcing initialization
+  source: https://arxiv.org/abs/2610.20111

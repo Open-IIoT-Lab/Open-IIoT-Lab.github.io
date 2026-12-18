@@ -154,3 +154,13 @@
   papers:
   - xu2020lightweight
   source: https://chaojiegu.github.io/publications/
+- id: repforcing
+  name: RepForcing
+  group: Industrial Intelligence
+  figure: repforcing
+  description: Train a video generator to preserve fine details in just a few sampling steps.
+  url: https://github.com/LMIUD/RepForcing
+  button: Repository
+  papers:
+  - Fu_2027_RepForcing
+  source: https://github.com/LMIUD/RepForcing

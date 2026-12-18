@@ -19,5 +19,4 @@ authors:
 links: {}
 abstract: A single diffusion model restores noisy or missing motion signals across wearable sensors, body positions
   and measurement axes.
-publication_status: Accepted for February 2027
 ---

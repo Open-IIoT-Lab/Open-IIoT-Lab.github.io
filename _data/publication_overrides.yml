@@ -1,11 +1,9 @@
 Duan_2027_UniIMU:
   source: https://chaojiegu.github.io/publications/#Duan_2027_UniIMU
-  publication_status: Accepted for February 2027
   abstract: A single diffusion model restores noisy or missing motion signals across wearable sensors, body positions
     and measurement axes.
 Sun_2027_RAOHD:
   source: https://chaojiegu.github.io/publications/#Sun_2027_RAOHD
-  publication_status: Accepted for February 2027
   selected: true
   selected_order: 5
   selected_topic: intelligence
@@ -26,7 +24,6 @@ Sun_2026_CLEAR_TSN:
 10.1109/tmc.2026.3740576:
   source: https://ieeexplore.ieee.org/document/11720256/
   date: '2026-10-05'
-  publication_status: Early Access; published October 5, 2026
   abstract: Signal analysis reveals the LoRa 2.4 GHz ranging mechanism through FFT peak differences. An SDR reconstruction
     supports ranging and multilateration, with a proof-of-concept study of WiFi/OFDM waveforms that emulate LoRa ranging requests.
 gu2017one:

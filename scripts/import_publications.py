@@ -112,7 +112,7 @@ def main():
             elif field == "arxiv" and not url.startswith("https://"):
                 url = "https://arxiv.org/abs/" + url
             links[label] = url
-        paper_sources[key] = links.get("DOI") or extra.get("source", "")
+        paper_sources[key] = links.get("DOI") or links.get("ArXiV") or extra.get("source", "")
         cards = paper_resources.get(key, [])
         if cards or "Code" in links:
             assert "Code" in links and cards, f"Paper and Resources disagree on code availability: {key}"
@@ -126,7 +126,7 @@ def main():
                 assert source.lower() == links["DOI"].lower(), f"Figure DOI mismatch: {key}"
             else:
                 # Accepted manuscripts can precede the proceedings and DOI registration.
-                assert extra.get("publication_status", "").startswith("Accepted"), f"Missing DOI: {key}"
+                assert entry.get("note", "").startswith("Accepted"), f"Missing DOI: {key}"
                 assert source == extra.get("source") and source.startswith("https://") and source.endswith("#" + key), (
                     f"Missing paper-specific author listing: {key}"
                 )

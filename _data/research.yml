@@ -174,7 +174,10 @@
   - etdms
   - magwear
   - obfnet
+  - repforcing
   paper_keys:
+  - Ji_2027_DASH
+  - Fu_2027_RepForcing
   - Duan_2027_UniIMU
   - Sun_2027_RAOHD
   - xu2020lightweight
