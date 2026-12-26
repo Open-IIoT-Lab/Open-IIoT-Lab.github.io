@@ -20,4 +20,5 @@ authors:
 links:
   DOI: https://doi.org/10.1007/978-3-032-37592-6_11
   PDF: https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/493.pdf
+  Project: https://github.com/JingqiJi03/official_ECCV26_AEGIS_code
 ---

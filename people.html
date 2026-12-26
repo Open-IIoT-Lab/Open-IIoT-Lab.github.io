@@ -1,6 +1,7 @@
 ---
 layout: default
 title: People
+description: Meet Chaojie Gu, the students and the alumni of the Open Industrial IoT Lab at Zhejiang University.
 navbar_title: People
 permalink: /people/
 ---
@@ -18,7 +19,7 @@ permalink: /people/
   <section class="classic-section" aria-labelledby="members-heading">
     <h2 id="members-heading" class="classic-section-heading">Students and alumni</h2>
     <nav class="classic-people-nav" aria-label="Member groups">
-      {% for group in site.data.people.groups %}<a class="classic-button" href="#{{ group.id }}">{{ group.name }} ({{ group.members.size }})</a>{% endfor %}
+      {% for group in site.data.people.groups %}<a class="classic-button" href="#{{ group.id }}">{{ group.name }}</a>{% endfor %}
     </nav>
     {% for group in site.data.people.groups %}
     <section id="{{ group.id }}" class="classic-people-group" aria-labelledby="{{ group.id }}-heading">

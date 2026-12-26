@@ -44,6 +44,11 @@ def main():
     resource_ids = {r["id"] for r in resources}
     assert len(resource_ids) == len(resources), "Duplicate resource IDs"
     for theme in themes:
+        for thread in theme["threads"]:
+            for paper in thread["papers"]:
+                assert paper["key"] in theme["paper_keys"], (
+                    f"Research link outside its theme: {theme['id']} / {paper['key']}"
+                )
         cards = [r for r in resources if r["group"] == theme["title"]]
         assert {r["id"] for r in cards} == set(theme["resources"]), f"Resource list mismatch: {theme['id']}"
         for card in cards:
@@ -112,7 +117,7 @@ def main():
             elif field == "arxiv" and not url.startswith("https://"):
                 url = "https://arxiv.org/abs/" + url
             links[label] = url
-        paper_sources[key] = links.get("DOI") or links.get("ArXiV") or extra.get("source", "")
+        paper_sources[key] = links.get("DOI") or links.get("arXiv") or extra.get("source", "")
         cards = paper_resources.get(key, [])
         if cards or "Code" in links:
             assert "Code" in links and cards, f"Paper and Resources disagree on code availability: {key}"

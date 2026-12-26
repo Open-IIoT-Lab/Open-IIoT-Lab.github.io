@@ -6,6 +6,7 @@ Run after `bundle exec jekyll build`:
     python3 scripts/check_links.py _site
 
 It verifies that
+  * each page has unique element IDs,
   * every internal href/src points at a file that the build actually produced, and
   * every in-page fragment (href="/publications/#some-report") resolves to an element
     with that id on the target page.
@@ -18,15 +19,16 @@ import html
 import os
 import re
 import sys
+from collections import Counter
 
 LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
 ID_RE = re.compile(r'\sid="([^"]+)"')
-SKIP_PREFIXES = ("http://", "https://", "//", "mailto:", "data:", "javascript:", "#")
+SKIP_PREFIXES = ("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")
 
 
 def target_path(root, url):
     """Return (file, fragment) for an internal URL, or None if it is external."""
-    if url.startswith(SKIP_PREFIXES) and not url.startswith("#"):
+    if url.startswith(SKIP_PREFIXES):
         return None
     path, _, fragment = url.partition("#")
     path = path.split("?")[0]
@@ -49,15 +51,19 @@ def main():
         return 1
 
     pages = {}
+    problems = []
     for dirpath, _, filenames in os.walk(root):
         for filename in filenames:
             if filename.endswith(".html"):
                 full = os.path.join(dirpath, filename)
                 with open(full, encoding="utf-8", errors="replace") as handle:
                     text = handle.read()
-                pages[full] = (text, set(ID_RE.findall(text)))
+                ids = Counter(ID_RE.findall(text))
+                pages[full] = (text, ids)
+                for anchor, occurrences in ids.items():
+                    if occurrences > 1:
+                        problems.append(f"{os.path.relpath(full, root)}: duplicate id '{anchor}'")
 
-    problems = []
     checked = 0
     for source, (text, _) in sorted(pages.items()):
         for raw in LINK_RE.findall(text):
@@ -93,7 +99,7 @@ def main():
     for problem in problems:
         print("BROKEN  " + problem)
     if problems:
-        print("{} broken link(s)".format(len(problems)))
+        print("{} link or anchor problem(s)".format(len(problems)))
         return 1
     print("no broken internal links")
     return 0

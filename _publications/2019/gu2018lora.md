@@ -16,6 +16,6 @@ authors:
 - Linshan Jiang
 - Rui Tan
 links:
-  DOI: https://doi.org/10.5555/3324320.3324420
   PDF: https://chaojiegu.github.io/assets/pdf/LoRaLocalization-EWSN19-WKP.pdf
+  arXiv: https://arxiv.org/abs/1812.11481
 ---

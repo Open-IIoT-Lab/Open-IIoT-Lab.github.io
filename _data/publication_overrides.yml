@@ -31,7 +31,7 @@ gu2017one:
   bib:
     year: '2018'
 gu2018lora:
-  source: https://doi.org/10.5555/3324320.3324420
+  source: https://arxiv.org/abs/1812.11481
   bib:
     year: '2019'
 gu2019attack:

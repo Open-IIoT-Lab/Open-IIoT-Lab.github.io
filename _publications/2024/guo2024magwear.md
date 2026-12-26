@@ -18,8 +18,10 @@ authors:
 - Chaojie Gu
 - Yuanchao Shu
 - Shibo He
+- Yuan He
 - Jiming Chen
 - Longfei Shangguan
 links:
+  DOI: https://doi.org/10.1145/3636534.3649349
   PDF: https://chaojiegu.github.io/assets/pdf/MagWear_MobiCom24.pdf
 ---

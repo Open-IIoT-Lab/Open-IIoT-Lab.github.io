@@ -21,4 +21,5 @@ links:
   DOI: https://doi.org/10.1109/ICDCS47774.2020.00109
   PDF: https://chaojiegu.github.io/assets/pdf/timestamping-ICDCS20.pdf
   Video: https://www.youtube.com/watch?v=6oASB6e-uTg&feature=youtu.be
+  arXiv: https://arxiv.org/abs/1905.01679
 ---

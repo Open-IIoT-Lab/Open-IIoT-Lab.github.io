@@ -16,5 +16,6 @@ authors:
 - Chaojie Gu
 - Shibo He
 - Kang Hu
-links: {}
+links:
+  DOI: https://doi.org/10.1007/978-3-031-48008-9
 ---

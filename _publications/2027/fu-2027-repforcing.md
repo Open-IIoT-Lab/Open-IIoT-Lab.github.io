@@ -20,5 +20,5 @@ authors:
 - Ruizhe He
 links:
   Code: https://github.com/LMIUD/RepForcing
-  ArXiV: https://arxiv.org/abs/2610.20111
+  arXiv: https://arxiv.org/abs/2610.20111
 ---

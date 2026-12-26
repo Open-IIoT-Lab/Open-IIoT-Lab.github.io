@@ -19,6 +19,7 @@ authors:
 - Shibo He
 - Jiming Chen
 links:
+  DOI: https://doi.org/10.1109/ICDCS60910.2024.00103
   PDF: https://chaojiegu.github.io/assets/pdf/GesturePrint_ICDCS24.pdf
-  ArXiV: https://arxiv.org/abs/2408.05358
+  arXiv: https://arxiv.org/abs/2408.05358
 ---
